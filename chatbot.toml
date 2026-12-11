@@ -1,0 +1,36 @@
+# Everything that changes from one business to another is in this file.
+# After editing it, restart the chat: docker compose restart
+
+[business]
+name = "Copper Fern Pottery"          # invented business, for the demo
+language = "en"                       # en or es: see chatbot/languages
+# What visitors get when the chat does not know the answer. Remove what you don't use.
+page = "http://localhost:8112/#contact"  # your contact page
+# email = "hello@yourbusiness.com"
+# phone = "+1 555 0100"
+
+# The websites that may use this chat, exactly as the browser shows them.
+websites = ["http://localhost:8112", "http://127.0.0.1:8112"]
+
+[chat]
+color = "#B84A2B"
+greeting = "Hi! Ask me about our classes, deliveries or visiting the studio."
+suggestions = ["Can I cancel a class?", "Do you deliver to Canada?"]
+
+[ai]
+# The chat works without AI: it shows the paragraph that best matches the question.
+# To turn the AI on, put your key in .env (see the README).
+provider = "claude"                   # claude or openai
+# model = "claude-haiku-5-5"          # leave it out to use the economical one
+
+[limits]
+questions_per_visitor_per_hour = 20
+questions_per_day = 300               # for all visitors together
+question_length = 300                 # characters
+
+# Words that mean the same for your customers. One list per meaning.
+[search]
+same_meaning = [
+  ["cancel", "postpone"],
+  ["deliver", "ship", "post"],
+]

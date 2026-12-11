@@ -1,0 +1,8 @@
+{
+  "name": "demo-video",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.2.2",
+  "scripts": { "record": "node record.mjs", "video": "node render.mjs" },
+  "dependencies": { "playwright-core": "1.65.2" }
+}

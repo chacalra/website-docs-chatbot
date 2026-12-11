@@ -1,0 +1,31 @@
+# What the chat says, and the words the search ignores.
+stemmer = "english"
+
+[texts]
+open = "Open chat"
+close = "Close chat"
+placeholder = "Write your question"
+send = "Send"
+thinking = "Looking it up…"
+source = "Source"
+page = "page"
+demo = "Demo mode, no AI: text copied from the documents"
+notice = "Automatic answers can be wrong: check the source. Please don't share personal data."
+unknown = "I don't know: I couldn't find that in our documents, and I'd rather not guess."
+contact = "The team can help you:"
+contact_page = "Go to our contact page"
+busy = "The chat has reached its limit of questions for now. You can still contact us:"
+unavailable = "Sorry, I can't answer right now. You can contact us:"
+
+[search]
+greetings = ["hi", "hello", "hey", "good morning", "good afternoon", "good evening", "thanks", "thank you", "ok", "bye"]
+ignore = """
+a about above after again all also am an and any anyone anybody are as at be because been before being but by can cannot
+could did do does doing don down during each exactly few for from further get gets getting give gives go going got had
+has have having he hello help her here hers hey hi him his how i if in into is it its just kind know let like long look
+make many may me mean might mine more most much must my need no nor not now of off ok on once only or other our ours
+out over own please possible put really same say see shall she should show so some such sure take tell than thank thanks
+that the their theirs them then there these they thing things this those through to too under until up us use very want
+was way we were what when where which while who whom why will with would yes yet you your yours s t re ve ll d m
+offer offers offered allowed able happen happens
+"""

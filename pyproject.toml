@@ -1,0 +1,29 @@
+[project]
+name = "website-docs-chatbot"
+version = "1.0.0"
+description = "A website chat that answers from your own documents and shows where each answer comes from"
+requires-python = ">=3.12"
+dependencies = [
+  "anthropic",
+  "fastapi",
+  "openai",
+  "pypdf",
+  "python-docx",
+  "snowballstemmer",
+  "uvicorn",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+# Only use packages that have been public for a while.
+exclude-newer = "2026-12-03T00:00:00Z"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120

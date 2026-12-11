@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<style>
+  :root { --paper: #f8f1e9; --ink: #2e1d16; --soft: #75625a; --clay: #b84a2b; --light: #f3a37f; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1280px; height: 720px; overflow: hidden; position: relative; background: var(--paper); color: var(--ink); font-family: "Fira Sans", sans-serif; }
+  .blob { position: absolute; width: 780px; height: 780px; border-radius: 50%; background: #f2ddcd; right: -190px; top: -30px; }
+
+  #copy { position: absolute; left: 64px; top: 0; width: 490px; height: 690px; display: flex; flex-direction: column; justify-content: center; }
+  #kicker { font-size: 22px; font-weight: 600; color: var(--clay); margin-bottom: 16px; }
+  #title { font-size: 58px; line-height: 1.06; font-weight: 700; letter-spacing: -1.1px; text-wrap: balance; }
+  #sub { font-size: 27px; line-height: 1.35; color: var(--soft); margin-top: 22px; text-wrap: balance; }
+  #demo { position: absolute; left: 64px; bottom: 30px; font-size: 18px; font-weight: 500; color: #fff; background: var(--ink); padding: 6px 14px; border-radius: 8px; }
+
+  #paper { margin-top: 26px; width: 470px; height: 166px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 12px 34px rgba(46,29,22,.2); position: relative; }
+  #paper img { position: absolute; width: 540px; left: -30px; top: -30px; }
+  #mark { position: absolute; left: 10px; top: 62px; height: 92px; border-left: 6px solid var(--clay); }
+
+  #window { position: absolute; left: 592px; top: 36px; width: 640px; height: 648px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px rgba(46,29,22,.28); }
+  #bar { height: 37px; background: #e7dbd0; display: flex; align-items: center; gap: 8px; padding: 0 15px; }
+  #bar i { width: 11px; height: 11px; border-radius: 50%; background: #c9b6a6; }
+  #bar span { margin: 0 auto; font-size: 15px; color: var(--soft); transform: translateX(-28px); }
+  #screen { position: relative; height: 611px; }
+  #screen img { position: absolute; inset: 0; width: 640px; height: 611px; }
+  #finger { position: absolute; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: rgba(243,163,127,.6); border: 3px solid #fff; }
+
+  #end { position: absolute; inset: 0; background: var(--ink); color: #fff; padding: 0 100px; display: flex; flex-direction: column; justify-content: center; }
+  #end h1 { font-size: 66px; letter-spacing: -1.2px; line-height: 1.06; }
+  #end ul { list-style: none; padding: 0; margin: 40px 0 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 19px 36px; font-size: 27px; }
+  #end li::before { content: "✓"; color: var(--light); font-weight: 700; margin-right: 14px; }
+  #end p { font-size: 32px; font-weight: 600; color: var(--light); }
+</style>
+<div class="blob"></div>
+<div id="copy"><div id="kicker"></div><div id="title"></div><div id="sub"></div><div id="paper"><img src="shots/document.png"><div id="mark"></div></div></div>
+<div id="demo">Demo mode, no AI. Invented business.</div>
+<div id="window"><div id="bar"><i></i><i></i><i></i><span></span></div><div id="screen"><img id="before"><img id="now"><div id="finger"></div></div></div>
+<div id="end"><h1>Your documents.<br>Your own chat.</h1>
+  <ul><li>Shows where answers come from</li><li>Admits what it doesn't know</li><li>One line of code in your website</li><li>Connects to Claude or OpenAI</li><li>Daily limit on questions</li><li>Source code included</li></ul>
+  <p>Let's put your documents to work.</p></div>
+<script>
+// Everything is a function of the time t, in seconds: draw(t) always gives the
+// same picture, so the video can be rendered frame by frame.
+const END = 47;
+const scenes = [ // from when, small title, big title, text
+  [0,    "Website chatbot", "A chat that answers from your documents", "Right inside your own website."],
+  [5.0,  "It answers", "Your visitors just ask", "The chat looks it up in your documents."],
+  [11.4, "It proves it", "Every answer shows its source", ""],
+  [18.6, "It reads", "PDF, Word and text files", "You keep using the documents you already have."],
+  [26.0, "It is honest", "Not in there? It says so", "And it gives your visitors your contact details."],
+  [34.4, "Your list", "See what it couldn't answer", "So you know what to add to your documents."],
+  [40.4, "end"],
+];
+const shots = [[0, "site"], [3.4, "open"]]; // from when, which picture of shots/
+function question(name, length, from) {
+  for (let i = 1; i <= length; i++) shots.push([from + i * 0.075, `${name}-type-${i}`]);
+  const sent = from + length * 0.075 + 0.45;
+  shots.push([sent, `${name}-wait`], [sent + 0.7, `${name}-answer`]);
+}
+question("cancel", "Can I cancel a class?".length, 5.5);
+question("canada", "Do you deliver to Canada?".length, 19.4);
+question("pay", "Can I pay in instalments?".length, 26.6);
+shots.push([34.4, "owner"]);
+const TAP = 3.4;
+
+const $ = (s) => document.querySelector(s);
+const ease = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+const latest = (list, t) => list.findLastIndex((x) => x[0] <= t);
+const pictures = {};
+
+function draw(t) {
+  const si = latest(scenes, t), [from, kicker] = scenes[si];
+  const isEnd = kicker === "end", inn = ease((t - from) / 0.45);
+
+  $("#end").style.opacity = isEnd ? inn : 0;
+  if (isEnd) {
+    [$("#end h1"), ...document.querySelectorAll("#end li"), $("#end p")].forEach((e, i) => {
+      const k = ease((t - from - 0.25 - i * 0.2) / 0.4);
+      e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 16}px)`;
+    });
+  }
+  const words = isEnd ? scenes[si - 1] : scenes[si];
+  $("#kicker").textContent = words[1]; $("#title").textContent = words[2];
+  $("#sub").textContent = words[3]; $("#sub").hidden = !words[3];
+  $("#paper").hidden = words[1] !== "It proves it";
+  const k = isEnd || si === 0 ? 1 : inn;
+  $("#copy").style.opacity = k; $("#copy").style.transform = `translateY(${(1 - k) * 18}px)`;
+
+  const i = latest(shots, t), [when, name] = shots[i];
+  $("#now").src = pictures[name]; $("#before").src = pictures[shots[Math.max(0, i - 1)][1]];
+  $("#now").style.opacity = name.includes("-type-") ? 1 : ease((t - when) / 0.28);
+  $("#bar span").textContent = name === "owner" ? "Your private page" : "Your website";
+
+  const p = (t - (TAP - 0.9)) / 0.9; // the finger opens the chat
+  $("#finger").style.opacity = p > 0 && p < 1 ? ease(p / 0.3) : 0;
+  $("#finger").style.left = "583px"; $("#finger").style.top = `${554 + (1 - ease(p / 0.6)) * 44}px`;
+  $("#finger").style.transform = `scale(${p > 0.75 ? 0.78 : 1})`;
+}
+window.ready = async () => {
+  await Promise.all([...new Set(shots.map((s) => s[1]))].map(async (name) => {
+    const img = new Image();
+    img.src = pictures[name] = `shots/${name}.png`;
+    await img.decode();
+  }));
+  // Decoded and kept in memory, so that each frame has its picture.
+  window.kept = Object.values(pictures).map((src) => Object.assign(document.createElement("img"), { src }));
+  draw(0);
+  return END;
+};
+window.settled = () => Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+</script>
+</html>

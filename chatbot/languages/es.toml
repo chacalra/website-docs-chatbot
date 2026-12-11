@@ -1,0 +1,31 @@
+# What the chat says, and the words the search ignores.
+stemmer = "spanish"
+
+[texts]
+open = "Abrir el chat"
+close = "Cerrar el chat"
+placeholder = "Escribe tu pregunta"
+send = "Enviar"
+thinking = "Buscando…"
+source = "Fuente"
+page = "página"
+demo = "Modo demo, sin IA: texto copiado de los documentos"
+notice = "Las respuestas automáticas pueden fallar: comprueba la fuente. No compartas datos personales."
+unknown = "No lo sé: no lo encuentro en nuestros documentos y prefiero no inventar."
+contact = "Puedes contactar con nosotros:"
+contact_page = "Ir a la página de contacto"
+busy = "El chat ha llegado a su límite de preguntas por ahora. Puedes contactar con nosotros:"
+unavailable = "Lo siento, ahora mismo no puedo responder. Puedes contactar con nosotros:"
+
+[search]
+greetings = ["hola", "buenas", "buenos dias", "buenas tardes", "buenas noches", "gracias", "muchas gracias", "ok", "vale", "adios"]
+ignore = """
+a al algo algun alguna algunas alguno algunos ante antes aqui asi aun ayuda bien cada como con cual cuales cualquier
+cuando cuanta cuantas cuanto cuantos de decir dejan del desde donde dos el ella ellas ellos en entre era es esa esas ese
+eso esos esta estan estar estas este esto estos estoy favor fue gracias ha hace hacen hacer haceis hacia han hasta hay
+hola incluso ir la las le les lo los mas me mi mis mucho muy nada ni no nos nosotros nuestra nuestro o os otra otro para
+pero poco podeis podemos poder podria podrian por porque posible pueda puede pueden puedes puedo pues que quien quiero
+quiere quisiera saber se sea ser si sido sin sobre sois somos son soy su sus tal tambien tan teneis tener tengo tiene
+tienen tienes toda todas todo todos tu tus un una unas uno unos usted ustedes va vais vale van ver vosotros voy y ya yo
+ofreceis ofrecen permite permiten
+"""

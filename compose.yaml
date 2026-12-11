@@ -1,0 +1,28 @@
+# The demo, on this computer only: docker compose up --build
+services:
+  chatbot:
+    build: .
+    image: website-docs-chatbot
+    ports: ["127.0.0.1:8111:8000"]
+    env_file: [{ path: .env, required: false }]
+    volumes:
+      - ./chatbot.toml:/business/chatbot.toml:ro
+      - ./exam.toml:/business/exam.toml:ro
+      - ./documents:/business/documents:ro
+      - data:/data
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  # An invented business's website, with the chat in it: http://localhost:8112
+  website:
+    image: website-docs-chatbot
+    depends_on: [chatbot]
+    command: python -m http.server 8000 --directory demo-site
+    healthcheck: { disable: true }
+    ports: ["127.0.0.1:8112:8000"]
+    cap_drop: [ALL]
+    init: true
+
+volumes:
+  data:

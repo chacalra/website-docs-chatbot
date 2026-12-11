@@ -1,0 +1,30 @@
+# To put the chat online, on a server with Docker. Set DOMAIN in .env first, then:
+#   docker compose -f compose.production.yaml up --build -d
+services:
+  chatbot:
+    build: .
+    image: website-docs-chatbot
+    env_file: .env
+    environment:
+      FORWARDED_ALLOW_IPS: "*" # only Caddy can reach it, and Caddy says who the visitor is
+    volumes:
+      - ./chatbot.toml:/business/chatbot.toml:ro
+      - ./exam.toml:/business/exam.toml:ro
+      - ./documents:/business/documents:ro
+      - data:/data
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  # Gets the HTTPS certificate and renews it.
+  caddy:
+    image: caddy:2
+    command: caddy reverse-proxy --from ${DOMAIN:?write it in .env} --to chatbot:8000
+    ports: ["80:80", "443:443"]
+    volumes: [certificates:/data]
+    depends_on: [chatbot]
+    restart: unless-stopped
+
+volumes:
+  data:
+  certificates:

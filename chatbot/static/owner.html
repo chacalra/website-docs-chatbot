@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$name chat</title>
+<style>
+  body { margin: 0 auto; padding: 40px 24px; max-width: 820px; font: 17px/1.5 "Fira Sans", system-ui, sans-serif; color: #26211f; background: #faf7f4; }
+  h1 { margin: 0; font-size: 30px; } h2 { margin: 36px 0 10px; font-size: 21px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .facts div { background: #fff; border: 1px solid #e8e0d9; border-top: 4px solid $color; border-radius: 10px; padding: 10px 14px; flex: 1; min-width: max-content; }
+  .facts b { display: block; font-size: 19px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e8e0d9; }
+  th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid #e8e0d9; overflow-wrap: anywhere; }
+  th { font-size: 14px; color: #6b605a; } th:not(:first-child), td:not(:first-child) { white-space: nowrap; width: 1%; }
+</style>
+<h1>$name chat</h1>
+<div class="facts">
+  <div>Answers<b>$mode</b></div>
+  <div>Documents<b>$documents</b></div>
+  <div>Questions today<b>$today</b></div>
+</div>
+<h2>Questions it could not answer</h2>
+<table>
+  <tr><th>Question</th><th>Times</th><th>Last asked</th></tr>
+  $rows
+</table>
+$problems
+</html>
