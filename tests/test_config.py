@@ -51,3 +51,10 @@ def test_secrets(tmp_path):
 
 def test_the_demo_configuration(settings):
     assert settings().name == "Copper Fern Pottery"
+
+
+def test_signing_in_instead_of_a_key(tmp_path):
+    assert not load(tmp_path, GOOD, AI_SIGN_IN="yes").demo
+    assert load(tmp_path, GOOD, AI_SIGN_IN="").demo
+    with pytest.raises(ConfigError, match="only works with Claude"):
+        load(tmp_path, GOOD + '[ai]\nprovider = "openai"', AI_SIGN_IN="yes")

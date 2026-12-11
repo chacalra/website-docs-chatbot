@@ -7,7 +7,7 @@ import anthropic
 import openai
 from pydantic import BaseModel, ConfigDict, ValidationError
 
-from .config import Config
+from .config import Config, ConfigError
 from .documents import Passage
 
 # The economical model of each provider. chatbot.toml can name another one.
@@ -92,9 +92,16 @@ def connect(config: Config, base_url: str | None = None) -> Ask:
 
 
 def _claude(model: str, key: str, base_url: str | None):
-    client = anthropic.Anthropic(
-        api_key=key, base_url=base_url or "https://api.anthropic.com", timeout=TIMEOUT, max_retries=1
-    )
+    try:
+        client = anthropic.Anthropic(
+            # Without a key, the library finds the sign-in of `ant auth login`.
+            api_key=key or None,
+            base_url=base_url or "https://api.anthropic.com",
+            timeout=TIMEOUT,
+            max_retries=1,
+        )
+    except anthropic.AnthropicError:
+        raise ConfigError("there is no Claude sign-in on this computer: run `ant auth login`")
 
     def send(instructions: str, material: str) -> str:
         try:
@@ -109,6 +116,8 @@ def _claude(model: str, key: str, base_url: str | None):
             raise AiError(f"Claude said no: error {e.status_code} ({type(e).__name__})")
         except anthropic.APIConnectionError as e:
             raise AiError(f"Claude could not be reached ({type(e).__name__})")
+        except anthropic.AnthropicError as e:  # no sign-in on this computer, or it has run out
+            raise AiError(f"Claude did not accept the sign-in: run `ant auth login` ({type(e).__name__})")
         if response.stop_reason != "end_turn":
             raise AiError(f"Claude did not finish its answer ({response.stop_reason})")
         return "".join(block.text for block in response.content if block.type == "text")

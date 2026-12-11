@@ -6,6 +6,7 @@ from dataclasses import replace
 import pytest
 
 from chatbot import ai
+from chatbot.config import ConfigError
 from chatbot.documents import Passage
 
 KEY = "test-key-that-must-stay-secret"
@@ -135,3 +136,23 @@ def test_no_connection(ask, fake_ai, provider, says):
     fake_ai.url = "http://127.0.0.1:9"
     with pytest.raises(ai.AiError, match="reached"):
         ask(provider)
+
+
+def test_signed_in_without_a_key(settings, fake_ai, monkeypatch, tmp_path):
+    # Not with the sign-in of whoever runs the tests.
+    for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_PROFILE"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("ANTHROPIC_CONFIG_DIR", str(tmp_path / "nothing"))
+    monkeypatch.setenv("HOME", str(tmp_path))
+    config = settings(AI_SIGN_IN="yes")
+
+    monkeypatch.setenv("ANTHROPIC_AUTH_TOKEN", KEY)
+    fake_ai.reply = claude_says(json.dumps(GOOD))
+    assert ai.connect(config, fake_ai.url)("Can I cancel?", PASSAGES, []).found
+    assert fake_ai.requests[-1]["headers"]["Authorization"] == f"Bearer {KEY}"
+
+    monkeypatch.delenv("ANTHROPIC_AUTH_TOKEN")
+    before = len(fake_ai.requests)
+    with pytest.raises((ai.AiError, ConfigError), match="ant auth login"):
+        ai.connect(config, fake_ai.url)("Can I cancel?", PASSAGES, [])
+    assert len(fake_ai.requests) == before

@@ -33,7 +33,7 @@ def start(settings: config.Config) -> None:
     from . import app
 
     # The log has no list of visits, so it doesn't keep the visitors' addresses.
-    uvicorn.run(app.create(settings), host=os.environ.get("HOST", "127.0.0.1"), port=8000, access_log=False)
+    uvicorn.run(app.create(settings), host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", 8000)), access_log=False)
 
 
 def check(settings: config.Config) -> int:

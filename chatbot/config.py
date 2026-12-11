@@ -36,11 +36,12 @@ class Config:
     documents: Path
     database: Path
     ai_key: str = field(default="", repr=False)
+    ai_sign_in: bool = False  # on this computer, use the Claude sign-in of `ant auth login` instead of a key
     owner_password: str = field(default="", repr=False)
 
     @property
     def demo(self) -> bool:
-        return not self.ai_key
+        return not (self.ai_key or self.ai_sign_in)
 
 
 def load(env=os.environ) -> Config:
@@ -89,6 +90,10 @@ def load(env=os.environ) -> Config:
     if provider not in PROVIDERS:
         raise ConfigError(f"[ai] provider must be one of: {', '.join(PROVIDERS)}")
 
+    sign_in = env.get("AI_SIGN_IN", "").strip().lower() in ("1", "yes", "true")
+    if sign_in and provider != "claude":
+        raise ConfigError("AI_SIGN_IN only works with Claude: for OpenAI, use AI_API_KEY")
+
     def limit(name: str, default: int) -> int:
         value = limits.get(name, default)
         if not isinstance(value, int) or value < 1:
@@ -120,5 +125,6 @@ def load(env=os.environ) -> Config:
         documents=Path(env.get("DOCUMENTS", "documents")),
         database=Path(env.get("DATABASE", "chatbot.db")),
         ai_key=env.get("AI_API_KEY", "").strip(),
+        ai_sign_in=sign_in,
         owner_password=password,
     )

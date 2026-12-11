@@ -69,9 +69,20 @@ docker compose exec chatbot python -m chatbot exam
 
 In demo mode it gets 16 of 25. It misses 9, all of them by saying "I don't know"
 when the answer was there in other words, and gives no wrong answers. That is what
-the AI is for, but **the exam has not been taken with a real AI yet**: the
-connections to Claude and OpenAI are only tested against a simulated server. With
-a key in `.env`, the same command runs it.
+the AI is for.
+
+With Claude (`claude-haiku-5-5`, December 2026) it gets 24 of 25, three times out of
+three, with no wrong answers: the one it misses, it says "I don't know". Your
+documents and your questions are different, so write your own exam. The connection
+to OpenAI has only been tested against a simulated server.
+
+On your own computer you can take it without a key, with
+[uv](https://docs.astral.sh/uv/) and the `ant auth login` sign-in of the
+[Claude CLI](https://github.com/anthropics/anthropic-cli):
+
+```
+AI_SIGN_IN=yes uv run python -m chatbot exam
+```
 
 ## How it avoids making things up
 
