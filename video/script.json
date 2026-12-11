@@ -1,0 +1,50 @@
+{
+  "about": "What the visitor asks in the video. 'ai' is used when there is a key in .env, and 'demo' when there isn't. The recording stops if an answer doesn't come from that document, with those words.",
+  "ai": [
+    {
+      "ask": "Something came up. Can I change the date of my class?",
+      "document": "class-guide.pdf",
+      "says": ["48"],
+      "caption": "It finds the answer in your documents",
+      "proof": "and shows where it came from"
+    },
+    {
+      "ask": "My new bowl showed up in pieces, what now?",
+      "document": "delivery-and-returns.docx",
+      "says": ["photo", "replace"],
+      "caption": "People can ask in their own words"
+    },
+    {
+      "ask": "Can I pay in instalments?",
+      "unknown": true,
+      "caption": "Not in your documents? It says so"
+    }
+  ],
+  "demo": [
+    {
+      "ask": "Can I cancel a class?",
+      "document": "class-guide.pdf",
+      "says": ["48 hours"],
+      "caption": "It finds the answer in your documents",
+      "proof": "and shows where it came from"
+    },
+    {
+      "ask": "Do you deliver to Canada?",
+      "document": "delivery-and-returns.docx",
+      "says": ["Canada"],
+      "caption": "It reads PDF, Word and text files"
+    },
+    {
+      "ask": "Can I pay in instalments?",
+      "unknown": true,
+      "caption": "Not in your documents? It says so"
+    }
+  ],
+  "unanswered": [
+    "Can I pay in instalments?",
+    "Do you sell clay by the bag?",
+    "Can I pay in instalments?",
+    "Is there a waiting list?",
+    "Do you sell clay by the bag?"
+  ]
+}

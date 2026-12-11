@@ -7,7 +7,7 @@ ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy PYTHONUNBUFFERED=1 PATH=/app/.venv/b
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 COPY chatbot chatbot
-COPY demo-site demo-site
+COPY website website
 
 # Not root, and it can only write in /data.
 RUN useradd --uid 10001 chatbot && mkdir /data && chown chatbot /data

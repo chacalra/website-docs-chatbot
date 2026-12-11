@@ -1,5 +1,3 @@
-*Demo document. Copper Fern Pottery is an invented business.*
-
 # Gift cards and private groups
 
 ## Gift cards
@@ -13,3 +11,7 @@ We run private classes for groups of 6 to 16 people: birthdays, teams and hen pa
 ## Food and drinks
 
 You can bring your own cake and drinks to a private class. We have a fridge and plenty of plates. We do not serve alcohol.
+
+## About this document
+
+Sample document: Copper Fern Pottery is an invented business.

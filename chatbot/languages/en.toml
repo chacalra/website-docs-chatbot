@@ -2,6 +2,7 @@
 stemmer = "english"
 
 [texts]
+subtitle = "Answers from our documents"
 open = "Open chat"
 close = "Close chat"
 placeholder = "Write your question"
@@ -10,7 +11,7 @@ thinking = "Looking it up…"
 source = "Source"
 page = "page"
 demo = "Demo mode, no AI: text copied from the documents"
-notice = "Automatic answers can be wrong: check the source. Please don't share personal data."
+notice = "Automatic answers: check the source. Don't share personal data."
 unknown = "I don't know: I couldn't find that in our documents, and I'd rather not guess."
 contact = "The team can help you:"
 contact_page = "Go to our contact page"

@@ -1,0 +1,5 @@
+# Added to the normal compose.yaml while the video is being recorded.
+services:
+  chatbot:
+    environment:
+      OWNER_PASSWORD: ${VIDEO_PASSWORD:?}

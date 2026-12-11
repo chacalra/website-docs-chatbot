@@ -18,7 +18,7 @@ services:
   website:
     image: website-docs-chatbot
     depends_on: [chatbot]
-    command: python -m http.server 8000 --directory demo-site
+    command: python -m http.server 8000 --directory website
     healthcheck: { disable: true }
     ports: ["127.0.0.1:8112:8000"]
     cap_drop: [ALL]

@@ -5,7 +5,7 @@
 name = "Copper Fern Pottery"          # invented business, for the demo
 language = "en"                       # en or es: see chatbot/languages
 # What visitors get when the chat does not know the answer. Remove what you don't use.
-page = "http://localhost:8112/#contact"  # your contact page
+page = "http://localhost:8112/visit.html#contact"  # your contact page
 # email = "hello@yourbusiness.com"
 # phone = "+1 555 0100"
 
@@ -13,8 +13,8 @@ page = "http://localhost:8112/#contact"  # your contact page
 websites = ["http://localhost:8112", "http://127.0.0.1:8112"]
 
 [chat]
-color = "#B84A2B"
-greeting = "Hi! Ask me about our classes, deliveries or visiting the studio."
+color = "#A8431F"
+greeting = "Hi! I can help with classes, orders and visiting the studio. What would you like to know?"
 suggestions = ["Can I cancel a class?", "Do you deliver to Canada?"]
 
 [ai]

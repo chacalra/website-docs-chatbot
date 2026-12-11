@@ -1,5 +1,3 @@
-*Demo document. Copper Fern Pottery is an invented business.*
-
 # Care guide
 
 ## Dishwasher and microwave
@@ -17,3 +15,7 @@ Stains come off with baking soda and a soft sponge. Leave the paste on for ten m
 ## Planters outdoors
 
 Our planters can stay outside in summer, but they are not frost proof. Bring them indoors when the temperature drops below freezing.
+
+## About this document
+
+Sample document: Copper Fern Pottery is an invented business.

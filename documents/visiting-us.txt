@@ -1,5 +1,3 @@
-Demo document. Copper Fern Pottery is an invented business.
-
 OPENING HOURS
 The shop is open Tuesday to Friday from 10 am to 6 pm, and Saturday from 10 am to 4 pm. We are closed on Sunday and Monday.
 
@@ -11,3 +9,6 @@ The entrance has no steps, and two of our pottery wheels are adapted for wheelch
 
 DOGS
 Well-behaved dogs are welcome in the shop, but not in the studio during classes.
+
+ABOUT
+Sample document: Copper Fern Pottery is an invented business.

@@ -19,6 +19,8 @@ def test_each_passage_knows_where_it_comes_from(settings):
     by_text = lambda words: next(p for p in passages if words in p.text)
     cancel = by_text("up to 48 hours")
     assert (cancel.document, cancel.page, cancel.section) == ("class-guide.pdf", 2, "Cancelling or moving a class")
+    course = by_text("costs $240. It meets once a week, on Tuesday")  # the line ends at "on"
+    assert course.section == "Six week course"
     express = by_text("Express delivery")  # it is in a table
     assert (express.document, express.section) == ("delivery-and-returns.docx", "Delivery times and prices")
     assert by_text("gold rim").section == "Dishwasher and microwave"

@@ -18,8 +18,8 @@ You need [Docker](https://docs.docker.com/get-docker/). No keys, no accounts.
 docker compose up --build
 ```
 
-Open http://localhost:8112, the website of an invented pottery studio, and ask
-something. This is **demo mode, without AI**: the chat finds the paragraph that
+Open http://localhost:8112, the website of a pottery studio that doesn't exist, and
+ask something. This is **demo mode, without AI**: the chat finds the paragraph that
 best matches the question and shows it word for word.
 
 ## Turn the AI on
@@ -98,5 +98,13 @@ Python (FastAPI) and SQLite, in one container. The chat window is plain JavaScri
 | `app.py` | The web server, with the limits |
 | `static/widget.js` | The chat window |
 
-Run the tests with `uv run pytest`. The [video](video/demo.mp4) is made from the
-running demo: see [video/record.mjs](video/record.mjs).
+Run the tests with `uv run pytest`.
+
+The [video](video/demo.mp4) is recorded from the real chat with one command:
+`cd video && pnpm install && pnpm make demo` (or `pnpm make ai`, with a key). It
+stops if an answer is not the one expected in [script.json](video/script.json).
+It needs Node, pnpm, ffmpeg, poppler, the Fira Sans font and
+`pnpm exec playwright-core install chromium`.
+
+[Copper Fern Pottery](website) is an invented business. Photos and fonts:
+[credits](website/CREDITS.md).

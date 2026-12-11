@@ -76,16 +76,19 @@ def _pieces(paragraph: str):
 
 def _pdf(path: Path):
     for number, page in enumerate(PdfReader(path).pages, 1):
-        # A PDF has lines, not paragraphs. A short line without a final stop, after
-        # a finished sentence and before a new one, is taken as a heading.
+        # A PDF has lines, not paragraphs. A line shorter than the rest, without any stop,
+        # after a finished sentence and before a new one, is taken as a heading.
         text = re.sub(
             "[ﬀ-ﬆ]", lambda m: unicodedata.normalize("NFKC", m[0]), page.extract_text() or ""
         )  # joined letters
         lines = [" ".join(line.split()) for line in text.splitlines() if line.strip()]
+        short = min(60, 0.8 * max(map(len, lines), default=0))
         section, paragraph, finished = "", "", True
         for i, line in enumerate(lines):
             following = lines[i + 1] if i + 1 < len(lines) else ""
-            is_heading = finished and len(line) <= 60 and line[-1] not in ".,;:!?" and following[:1].isupper()
+            is_heading = (
+                finished and len(line) <= short and not re.search(r"[.!?] |[.,;:!?]$", line) and following[:1].isupper()
+            )
             if is_heading:
                 if paragraph:
                     yield section, number, paragraph
@@ -122,7 +125,7 @@ def _markdown(path: Path):
             section, block = heading[1].strip(), block.strip()[heading.end() :]
         text = re.sub(r"[*_`]{1,3}(\S(?:.*?\S)?)[*_`]{1,3}", r"\1", block)  # bold, italics, code
         text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)  # links and images
-        if text.strip():
+        if re.search(r"\w", text):
             yield section, None, text
 
 

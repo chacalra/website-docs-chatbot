@@ -27,7 +27,7 @@ the answer and the quotes empty. Never guess, and never fill gaps from what you 
 the business more than no answer. If the question assumes something the passages contradict, say what they do say.
 
 When you find the answer:
-- "answer": plain text in the language of the question, 60 words at most, friendly and direct. No links, no \
+- "answer": plain text in the language of the question, 40 words at most, friendly and direct. No links, no \
 Markdown. Write numbers, prices, dates and times as they appear in the passages, and don't work out new ones.
 - "quotes": one to three short fragments that support the answer, copied word for word from the passages, \
 each with the number of its passage. The program checks them and discards the answer if they don't match.
